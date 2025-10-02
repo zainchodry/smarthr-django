@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Mark Attendance{% endblock %}
+
+{% block content %}
+<div class="attendance-wrapper">
+    <div class="attendance-card shadow-lg">
+        <h2 class="text-center mb-4">📋 Mark Attendance</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for fm in form %}
+            <div class="form-group mb-3">
+                <label class="form-label">{{ fm.label }}</label>
+                {{ fm }}
+                <small class="text-danger d-block">{{ fm.errors|striptags }}</small>
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-success w-100">Save</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .attendance-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 90vh;
+        padding: 20px;
+    }
+
+    .attendance-card {
+        background: #fff;
+        padding: 35px;
+        border-radius: 15px;
+        max-width: 500px;
+        width: 100%;
+    }
+
+    h2 {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 5px;
+        color: #444;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+        border-color: #38ef7d;
+        box-shadow: 0 0 5px rgba(56, 239, 125, 0.3);
+    }
+
+    .btn-success {
+        background: #38ef7d;
+        border: none;
+        border-radius: 8px;
+        padding: 10px;
+        font-weight: 500;
+        transition: background 0.3s ease;
+    }
+
+    .btn-success:hover {
+        background: #2ecc71;
+    }
+</style>
+{% endblock %}

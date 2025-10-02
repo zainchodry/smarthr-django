@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Payroll Records{% endblock %}
+
+{% block content %}
+<div class="payroll-wrapper">
+    <div class="payroll-card shadow-lg">
+        <h2 class="text-center mb-4">📊 Payroll Records</h2>
+        <table class="payroll-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Month</th>
+                    <th>Year</th>
+                    <th>Net Salary</th>
+                    <th>Generated On</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.user.username }}</td>
+                    <td>{{ record.month }}</td>
+                    <td>{{ record.year }}</td>
+                    <td>${{ record.net_salary }}</td>
+                    <td>{{ record.generated_on }}</td>
+                    <td>
+                        {% if user.role == "admin" or user.role == "hr" %}
+                        <a href="{% url 'set_salary' record.user.id %}" class="btn btn-sm btn-warning">Edit Salary</a>
+                        <a href="{% url 'generate_payroll' record.user.id %}" class="btn btn-sm btn-success">Generate</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">No payroll records available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #243B55, #141E30);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .payroll-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 90vh;
+        padding: 20px;
+    }
+
+    .payroll-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 1000px;
+        width: 100%;
+    }
+
+    h2 {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .payroll-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .payroll-table thead {
+        background: #1d2b64;
+        color: #fff;
+    }
+
+    .payroll-table th, 
+    .payroll-table td {
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    .payroll-table tbody tr:hover {
+        background: #f2f2f2;
+        transition: 0.3s;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        text-decoration: none;
+        color: #fff;
+        margin: 2px;
+        display: inline-block;
+    }
+
+    .btn-warning {
+        background: #f0ad4e;
+    }
+
+    .btn-warning:hover {
+        background: #ec971f;
+    }
+
+    .btn-success {
+        background: #5cb85c;
+    }
+
+    .btn-success:hover {
+        background: #449d44;
+    }
+</style>
+{% endblock %}

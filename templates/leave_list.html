@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Leave Requests{% endblock %}
+
+{% block content %}
+<div class="leave-requests-wrapper">
+    <div class="leave-card shadow-lg">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="mb-0">📌 Leave Requests</h2>
+            {% if user.role == "employee" %}
+                <a href="{% url 'apply_leave' %}" class="btn btn-primary">➕ Apply Leave</a>
+            {% endif %}
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>User</th>
+                        <th>Leave Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                        <th>Total Days</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for leave in leaves %}
+                    <tr>
+                        <td>{{ leave.user.username }}</td>
+                        <td>{{ leave.leave_type }}</td>
+                        <td>{{ leave.start_date }}</td>
+                        <td>{{ leave.end_date }}</td>
+                        <td>
+                            {% if leave.status == "Approved" %}
+                                <span class="badge bg-success">Approved</span>
+                            {% elif leave.status == "Rejected" %}
+                                <span class="badge bg-danger">Rejected</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ leave.total_days }}</td>
+                        <td>
+                            {% if user.role == "admin" or user.role == "hr" %}
+                                <a href="{% url 'approve_leave' leave.id %}" class="btn btn-sm btn-success me-2">Approve</a>
+                                <a href="{% url 'reject_leave' leave.id %}" class="btn btn-sm btn-danger">Reject</a>
+                            {% else %}
+                                <span class="text-muted">No Actions</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-muted">No leave requests found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ff9966, #ff5e62);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .leave-requests-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px 20px;
+        min-height: 90vh;
+    }
+
+    .leave-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 1000px;
+    }
+
+    h2 {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .table {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .badge {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    .btn-sm {
+        border-radius: 6px;
+        font-size: 13px;
+        padding: 5px 12px;
+    }
+</style>
+{% endblock %}

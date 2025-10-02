@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="welcome-wrapper">
+    <div class="welcome-card shadow-lg text-center">
+        <h2 class="mb-3">Welcome, <span class="username">{{ user.username }}</span> 🎉</h2>
+        <p class="role">Role: <strong>{{ user.role }}</strong></p>
+        
+        <a href="{% url 'logout' %}" class="btn btn-danger mt-3 w-50">Logout</a>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #2575fc, #6a11cb);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .welcome-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 90vh;
+        padding: 20px;
+    }
+
+    .welcome-card {
+        background: #fff;
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 500px;
+        width: 100%;
+    }
+
+    .username {
+        color: #2575fc;
+        font-weight: bold;
+    }
+
+    .role {
+        font-size: 18px;
+        color: #444;
+    }
+
+    .btn-danger {
+        border-radius: 10px;
+        font-weight: 500;
+    }
+
+    .btn-danger:hover {
+        background: #c82333;
+    }
+</style>
+{% endblock %}
